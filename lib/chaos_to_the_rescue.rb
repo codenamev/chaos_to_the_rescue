@@ -1,0 +1,38 @@
+# frozen_string_literal: true
+
+require_relative "chaos_to_the_rescue/version"
+require_relative "chaos_to_the_rescue/configuration"
+require_relative "chaos_to_the_rescue/redactor"
+require_relative "chaos_to_the_rescue/logger"
+require_relative "chaos_to_the_rescue/llm_client"
+require_relative "chaos_to_the_rescue/chaos_rescue"
+
+# Load Rails integration if Rails is available
+if defined?(Rails)
+  require_relative "chaos_to_the_rescue/railtie"
+end
+
+module ChaosToTheRescue
+  class Error < StandardError; end
+
+  class << self
+    # Get the global configuration instance
+    # @return [Configuration]
+    def configuration
+      @configuration ||= Configuration.new
+    end
+
+    # Configure the gem with a block
+    # @yield [Configuration] the configuration object
+    def configure
+      configuration.configure do |config|
+        yield config
+      end
+    end
+
+    # Reset configuration to defaults
+    def reset_configuration!
+      @configuration = Configuration.new
+    end
+  end
+end

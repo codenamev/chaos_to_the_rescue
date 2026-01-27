@@ -1,0 +1,151 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+require "bundler/setup"
+require "chaos_to_the_rescue"
+
+# Define example classes first
+class Calculator
+  include ChaosToTheRescue::ChaosRescue
+
+  def add(a, b)
+    a + b
+  end
+end
+
+class ExperimentalClass
+  include ChaosToTheRescue::ChaosRescue
+  chaos_rescue_enabled!
+
+  def existing_method
+    "I exist!"
+  end
+end
+
+# Setup for easier experimentation
+puts "=" * 80
+puts "ChaosToTheRescue Console"
+puts "=" * 80
+puts "\nVersion: #{ChaosToTheRescue::VERSION}"
+
+# Auto-configure if API keys are present
+api_key_found = false
+if ENV["OPENAI_API_KEY"]
+  ChaosToTheRescue.configure do |config|
+    config.enabled = true
+    config.allow_everything!
+    config.auto_define_methods = true
+    config.openai_api_key = ENV["OPENAI_API_KEY"]
+  end
+  api_key_found = true
+  puts "✓ Auto-configured with OpenAI (model: #{ChaosToTheRescue.configuration.model})"
+  puts "✓ Auto-define methods enabled (methods will be generated and executed)"
+  puts ""
+  puts "⚠️  WARNING: Generated code will be executed automatically!"
+  puts "   Set log_level to :debug to see generated code before execution:"
+  puts "   ChaosToTheRescue.configuration.log_level = :debug"
+elsif ENV["ANTHROPIC_API_KEY"]
+  ChaosToTheRescue.configure do |config|
+    config.enabled = true
+    config.allow_everything!
+    config.auto_define_methods = true
+    config.anthropic_api_key = ENV["ANTHROPIC_API_KEY"]
+    config.model = "claude-sonnet-4"
+  end
+  api_key_found = true
+  puts "✓ Auto-configured with Anthropic Claude (model: claude-sonnet-4)"
+  puts "✓ Auto-define methods enabled (methods will be generated and executed)"
+  puts ""
+  puts "⚠️  WARNING: Generated code will be executed automatically!"
+  puts "   Set log_level to :debug to see generated code before execution:"
+  puts "   ChaosToTheRescue.configuration.log_level = :debug"
+else
+  puts "⚠ No API key found in ENV (OPENAI_API_KEY or ANTHROPIC_API_KEY)"
+  puts "  Set one to enable automatic configuration"
+end
+
+puts "Enabled: #{ChaosToTheRescue.configuration.enabled}"
+puts "\n" + "=" * 80
+
+puts "\nExample classes available:"
+if api_key_found
+  # Auto-enable Calculator for easier testing
+  Calculator.chaos_rescue_enabled!
+  puts "  - Calculator (✓ auto-enabled, ready to use!)"
+  puts "  - ExperimentalClass (✓ enabled)"
+  puts "\n" + "=" * 80
+  puts "Ready to test! Try these:"
+  puts "  Calculator.new.divide(10, 2)     # Generate instance method"
+  puts "  Calculator.multiply(5, 3)        # Generate class method"
+  puts "  calc = Calculator.new"
+  puts "  calc.fibonacci(10)               # Any method name works!"
+else
+  puts "  - Calculator (includes ChaosRescue, not enabled)"
+  puts "  - ExperimentalClass (includes ChaosRescue, enabled)"
+  puts "\nTo enable automatic configuration:"
+  puts "  export OPENAI_API_KEY=\"sk-proj-...\""
+  puts "  export ANTHROPIC_API_KEY=\"sk-ant-...\""
+end
+puts "\nHelper commands:"
+puts "  allow_all_methods    # Enable with allow_everything!"
+puts "  demo_config          # Configure with patterns"
+puts "  reset_config         # Reset to defaults"
+puts "  enable_debug_mode    # See generated code before execution"
+puts "  disable_debug_mode   # Hide generated code details"
+puts "\n" + "=" * 80 + "\n"
+
+# Helper method to demonstrate configuration
+def demo_config
+  ChaosToTheRescue.configure do |config|
+    config.enabled = true
+    config.allowed_method_name_patterns = [/^calc_/, /^compute_/]
+    config.allowlist = [:special_method]
+    config.log_level = :debug
+  end
+  puts "✓ Configured: enabled=true, patterns=[/^calc_/, /^compute_/], allowlist=[:special_method]"
+end
+
+def allow_all_methods
+  ChaosToTheRescue.configure do |config|
+    config.enabled = true
+    config.allow_everything!
+  end
+  puts "✓ Configured: enabled=true, allow_everything! (all methods allowed)"
+end
+
+def reset_config
+  ChaosToTheRescue.reset_configuration!
+  puts "✓ Configuration reset to defaults"
+end
+
+def enable_debug_mode
+  ChaosToTheRescue.configuration.log_level = :debug
+  puts "✓ Debug mode enabled - you'll see generated code before execution"
+end
+
+def disable_debug_mode
+  ChaosToTheRescue.configuration.log_level = :info
+  puts "✓ Debug mode disabled - less verbose output"
+end
+
+# You can add fixtures and/or initialization code here to make experimenting
+# with your gem easier. You can also use a different console, if you like.
+
+require "irb"
+
+# Initialize IRB configuration
+IRB.setup(nil)
+
+# Configure IRB with best practices
+IRB.conf[:SAVE_HISTORY] = 1000
+IRB.conf[:HISTORY_FILE] = File.expand_path("~/.irb_history_chaos_to_the_rescue")
+IRB.conf[:AUTO_INDENT] = true
+IRB.conf[:USE_COLORIZE] = true
+IRB.conf[:INSPECT_MODE] = :p
+
+# Use SIMPLE prompt mode for cleaner output
+# Note: Customize with your own prompt by modifying IRB.conf[:PROMPT]
+# Available modes: :DEFAULT, :CLASSIC, :SIMPLE, :INF_RUBY, :XMP
+IRB.conf[:PROMPT_MODE] = :SIMPLE
+
+IRB.start
