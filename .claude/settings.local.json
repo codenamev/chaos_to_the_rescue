@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(bundle exec rspec:*)",
+      "Bash(bundle install:*)",
+      "Bash(bundle exec standardrb:*)"
+    ]
+  }
+}

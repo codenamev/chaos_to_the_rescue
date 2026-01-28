@@ -6,6 +6,7 @@ module ChaosToTheRescue
     def self.included(base)
       base.extend(ClassMethods)
       base.class_variable_set(:@@chaos_rescue_enabled, false)
+      base.class_variable_set(:@@chaos_method_guidance, {})
     end
 
     # Class methods for enabling/disabling ChaosRescue per class
@@ -24,6 +25,44 @@ module ChaosToTheRescue
       # @return [Boolean]
       def chaos_rescue_enabled?
         class_variable_get(:@@chaos_rescue_enabled)
+      end
+
+      # Add guidance for a method to help the LLM generate correct implementations
+      # @param method_name [Symbol] the method name
+      # @param guidance [String] guidance text for the LLM
+      # @return [void]
+      def chaos_guidance(method_name, guidance)
+        guidance_hash = class_variable_get(:@@chaos_method_guidance)
+        guidance_hash[method_name.to_sym] = guidance
+        class_variable_set(:@@chaos_method_guidance, guidance_hash)
+        ChaosToTheRescue.logger.debug("Added guidance for #{name}##{method_name}")
+      end
+
+      # Alias for adding guidance to existing methods
+      alias_method :additional_chaos_guidance, :chaos_guidance
+
+      # Get guidance for a method
+      # @param method_name [Symbol] the method name
+      # @return [String, nil] the guidance text or nil
+      def chaos_method_guidance
+        class_variable_get(:@@chaos_method_guidance)
+      end
+
+      # Verify a method call
+      # @param method_name [Symbol] the method name
+      # @param args [Array] arguments to pass
+      # @param auto_apply [Boolean] whether to automatically apply fixes
+      # @return [Verifier::VerificationResult]
+      def verify_chaos(method_name, *args, auto_apply: false, **kwargs)
+        verifier = Verifier.new
+        instance = new
+        verifier.verify(
+          object: instance,
+          method_name: method_name,
+          args: args,
+          kwargs: kwargs,
+          auto_apply: auto_apply
+        )
       end
 
       # Handle missing class methods by generating them via LLM
@@ -98,12 +137,16 @@ module ChaosToTheRescue
       # @param kwargs [Hash] the keyword arguments passed
       # @return [Hash] the generated method info
       def generate_class_method(method_name, args, kwargs)
+        # Get guidance if available
+        guidance = get_method_guidance(method_name)
+
         context = {
           method_name: method_name,
           class_name: name,
           class_method: true,
           args: args,
           kwargs: kwargs,
+          guidance: guidance,
           additional_context: build_class_context_string(method_name, args, kwargs)
         }
 
@@ -141,6 +184,18 @@ module ChaosToTheRescue
         parts << "Args: #{args.inspect}" unless args.empty?
         parts << "Kwargs: #{kwargs.inspect}" unless kwargs.empty?
         parts.join(", ")
+      end
+
+      # Get guidance for a method
+      # @param method_name [Symbol] the method name
+      # @return [String, nil] guidance text or nil
+      def get_method_guidance(method_name)
+        # Check class-level guidance first
+        class_guidance = class_variable_get(:@@chaos_method_guidance)[method_name.to_sym]
+        return class_guidance if class_guidance
+
+        # Check global configuration guidance
+        ChaosToTheRescue.configuration.method_guidance[method_name.to_sym]
       end
 
       # Get the LLM client instance
@@ -212,11 +267,17 @@ module ChaosToTheRescue
     # @param kwargs [Hash] the keyword arguments passed
     # @return [Hash] the generated method info
     def generate_method(method_name, args, kwargs)
+      # Get guidance if available
+      guidance = self.class.respond_to?(:chaos_method_guidance) ?
+                  self.class.chaos_method_guidance[method_name.to_sym] : nil
+      guidance ||= ChaosToTheRescue.configuration.method_guidance[method_name.to_sym]
+
       context = {
         method_name: method_name,
         class_name: self.class.name,
         args: args,
         kwargs: kwargs,
+        guidance: guidance,
         additional_context: build_context_string(method_name, args, kwargs)
       }
 

@@ -43,6 +43,9 @@ module ChaosToTheRescue
     # @return [String] Anthropic API key (optional, can also use ENV['ANTHROPIC_API_KEY'])
     attr_accessor :anthropic_api_key
 
+    # @return [Hash] Global method guidance for LLM-generated methods
+    attr_accessor :method_guidance
+
     def initialize
       super # Initialize MonitorMixin
 
@@ -59,6 +62,7 @@ module ChaosToTheRescue
       @redact_patterns = default_redact_patterns
       @openai_api_key = nil
       @anthropic_api_key = nil
+      @method_guidance = {}
     end
 
     # Thread-safe configuration block
@@ -107,6 +111,7 @@ module ChaosToTheRescue
         @redact_patterns = default_redact_patterns
         @openai_api_key = nil
         @anthropic_api_key = nil
+        @method_guidance = {}
       end
     end
 

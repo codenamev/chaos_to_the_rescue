@@ -100,7 +100,86 @@ result = calc.calc_fibonacci(10)  # Method generated via LLM
 result = Calculator.calc_sum(1, 2, 3)  # Class method generated via LLM
 ```
 
-### 2. Rails Exception Rescue Suggestions
+### 2. Method Guidance and Verification
+
+Provide guidance to the LLM for better method generation and verify method outputs:
+
+#### Adding Guidance for Method Generation
+
+```ruby
+class Calculator
+  include ChaosToTheRescue::ChaosRescue
+  chaos_rescue_enabled!
+
+  # Provide guidance BEFORE the method is generated
+  chaos_guidance :pow, <<~GUIDANCE
+    This method should correctly handle negative bases:
+    - Negative base with even exponent returns positive: (-5)^2 = 25
+    - Negative base with odd exponent returns negative: (-5)^3 = -125
+    Common mistake: Using base.abs which always returns positive.
+  GUIDANCE
+end
+
+# Global guidance (applies to all classes)
+ChaosToTheRescue.configure do |config|
+  config.method_guidance[:divide] = "Handle division by zero gracefully"
+end
+```
+
+#### Adding Guidance to Existing Methods
+
+```ruby
+class Calculator
+  def pow(base, exponent)
+    base ** exponent  # Method already defined
+  end
+
+  # Add guidance AFTER definition for verification purposes
+  additional_chaos_guidance :pow, "Should handle negative bases correctly"
+end
+```
+
+#### Verifying Method Outputs
+
+**Verify with class method:**
+```ruby
+result = Calculator.verify_chaos(:pow, -5, 2)
+
+if result.failed?
+  puts "Issues found:"
+  puts result.diagnosis
+  puts result.suggestion
+end
+```
+
+**Auto-fix incorrect implementations:**
+```ruby
+# Automatically applies fix if verification fails
+Calculator.verify_chaos(:pow, -5, 2, auto_apply: true)
+```
+
+**Verify using block syntax:**
+```ruby
+# Simple verification
+result = ChaosToTheRescue.verify do
+  Calculator.new.pow(-5, 2)
+end
+
+# With auto-fix
+result = ChaosToTheRescue.verify(auto_apply: true) do
+  Calculator.new.pow(-5, 2)
+end
+
+if result.failed?
+  puts "Method was incorrect:"
+  puts result.diagnosis
+  puts "Actual result: #{result.actual_result}"
+end
+```
+
+See `examples/guidance_and_verification.rb` for comprehensive examples.
+
+### 3. Rails Exception Rescue Suggestions
 
 Get LLM-powered suggestions for fixing Rails exceptions:
 

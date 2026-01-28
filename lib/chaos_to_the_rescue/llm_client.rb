@@ -96,11 +96,14 @@ module ChaosToTheRescue
         Arguments: #{context[:args].inspect}
         Context: #{context[:additional_context] || "No additional context provided"}
 
+        #{context[:guidance] ? "IMPORTANT GUIDANCE:\n#{context[:guidance]}\n" : ""}
+
         Requirements:
         1. Generate only valid Ruby code
         2. The method should be reasonable and safe
         3. Do not include any dangerous operations (file system access, network calls, etc.)
         4. Return a simple, working implementation
+        #{context[:guidance] ? "5. Follow the guidance provided above carefully" : ""}
 
         Please respond in the following format:
         METHOD_NAME: <method_name>
