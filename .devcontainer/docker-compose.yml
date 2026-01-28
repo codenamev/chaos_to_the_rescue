@@ -1,0 +1,32 @@
+version: '3.8'
+
+services:
+  chaos:
+    image: ruby:4.0
+    container_name: chaos-to-the-rescue-testing
+
+    volumes:
+      - ..:/workspaces/chaos_to_the_rescue:cached
+      - bundle_cache:/usr/local/bundle
+
+    working_dir: /workspaces/chaos_to_the_rescue
+
+    # Load API keys from .env file (create from .env.example)
+    env_file:
+      - .env
+
+    environment:
+      - CHAOS_TESTING=true
+      - BUNDLE_PATH=/usr/local/bundle
+
+    # Keep container running
+    command: sleep infinity
+
+    # Uncomment to disable network (ultra-safe mode)
+    # network_mode: none
+
+    # Run as non-root user for added security
+    user: "1000:1000"
+
+volumes:
+  bundle_cache:

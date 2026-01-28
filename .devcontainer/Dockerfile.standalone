@@ -1,0 +1,30 @@
+# Standalone Dockerfile for testing outside VS Code
+FROM ruby:4.0
+
+# Install any additional system dependencies
+RUN apt-get update && apt-get install -y \
+    build-essential \
+    git \
+    vim \
+    && rm -rf /var/lib/apt/lists/*
+
+# Set up working directory
+WORKDIR /workspaces/chaos_to_the_rescue
+
+# Copy Gemfile and install dependencies
+COPY Gemfile Gemfile.lock chaos_to_the_rescue.gemspec ./
+COPY lib/chaos_to_the_rescue/version.rb ./lib/chaos_to_the_rescue/
+
+RUN bundle install
+
+# Copy the rest of the application
+COPY . .
+
+# Set up non-root user for security
+RUN useradd -m -u 1000 -s /bin/bash vscode && \
+    chown -R vscode:vscode /workspaces/chaos_to_the_rescue
+
+USER vscode
+
+# Default command: run the console
+CMD ["bin/console"]

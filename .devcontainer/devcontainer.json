@@ -1,0 +1,54 @@
+{
+  "name": "ChaosToTheRescue Safe Testing",
+  "image": "ruby:4.0",
+
+  "features": {
+    "ghcr.io/devcontainers/features/git:1": {},
+    "ghcr.io/devcontainers/features/common-utils:2": {
+      "installZsh": false,
+      "installOhMyZsh": false,
+      "username": "vscode",
+      "uid": "1000",
+      "gid": "1000"
+    }
+  },
+
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "rebornix.ruby",
+        "castwide.solargraph",
+        "kaiwood.endwise"
+      ],
+      "settings": {
+        "terminal.integrated.defaultProfile.linux": "bash"
+      }
+    }
+  },
+
+  // Mount the repo but keep isolation
+  "mounts": [
+    "source=${localWorkspaceFolder},target=/workspaces/chaos_to_the_rescue,type=bind,consistency=cached"
+  ],
+
+  // Run as non-root user for safety
+  "remoteUser": "vscode",
+
+  "workspaceFolder": "/workspaces/chaos_to_the_rescue",
+
+  // Automatically run bundle install on container creation
+  "postCreateCommand": "bundle install",
+
+  // Set up environment variables for testing
+  // NOTE: Add API keys via .devcontainer/.env.devcontainer (gitignored)
+  "containerEnv": {
+    "CHAOS_TESTING": "true"
+  },
+
+  // Optional: Limit network access for paranoid isolation
+  // Uncomment to enable (this will block API calls)
+  // "runArgs": ["--network=none"],
+
+  // Keep container running for interactive console sessions
+  "postAttachCommand": "echo '✓ Ready for safe testing! Run: bin/console'"
+}

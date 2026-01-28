@@ -9,3 +9,7 @@
 
 # rspec failure tracking
 .rspec_status
+
+# DevContainer environment files (API keys)
+.devcontainer/.env
+.devcontainer/.env.devcontainer
