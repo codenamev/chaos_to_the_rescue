@@ -52,7 +52,7 @@ module ChaosToTheRescue
       raise LLMNotAvailableError, <<~MSG
         RubyLLM is not available. To use ChaosToTheRescue's LLM features, add this to your Gemfile:
 
-          gem "ruby_llm", "~> 0.1"
+          gem "ruby_llm", "~> 2.2"
 
         Then run: bundle install
       MSG

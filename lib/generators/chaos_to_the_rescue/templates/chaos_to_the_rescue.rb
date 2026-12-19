@@ -35,7 +35,7 @@ ChaosToTheRescue.configure do |config|
   # === LLM SETTINGS ===
 
   # LLM model to use (default: "gpt-4o-mini")
-  # Requires ruby_llm gem: gem "ruby_llm", "~> 0.1"
+  # Requires ruby_llm gem: gem "ruby_llm", "~> 2.2"
   # config.model = "gpt-4o-mini"
 
   # Maximum characters to send in prompts (default: 8000)
