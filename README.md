@@ -30,7 +30,7 @@ gem "chaos_to_the_rescue"
 For LLM features, also add:
 
 ```ruby
-gem "ruby_llm", "~> 0.1"  # Required for LLM integration
+gem "ruby_llm", "~> 2.2"  # Required for LLM integration
 ```
 
 Then run:
@@ -450,7 +450,7 @@ bundle exec rspec spec/chaos_rescue_spec.rb
 You need to add `ruby_llm` to your Gemfile:
 
 ```ruby
-gem "ruby_llm", "~> 0.1"
+gem "ruby_llm", "~> 2.2"
 ```
 
 Then run `bundle install`.

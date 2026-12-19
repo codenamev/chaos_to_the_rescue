@@ -28,7 +28,7 @@ module ChaosToTheRescue
         say "\nIMPORTANT: ChaosToTheRescue is DISABLED by default for safety."
         say "Edit the initializer to enable it and configure your preferences."
         say "\nTo use LLM features, add to your Gemfile:"
-        say "  gem 'ruby_llm', '~> 0.1'"
+        say "  gem 'ruby_llm', '~> 2.2'"
         say "\nDocumentation: https://github.com/codenamev/chaos_to_the_rescue"
         say "=" * 80 + "\n"
       end
