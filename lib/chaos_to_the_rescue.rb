@@ -36,12 +36,6 @@ module ChaosToTheRescue
       @configuration = Configuration.new
     end
 
-    # Get the global logger instance
-    # @return [Logger]
-    def logger
-      @logger ||= ChaosToTheRescue::Logger.instance
-    end
-
     # Verify a method call using a block
     # @param auto_apply [Boolean] whether to automatically apply fixes
     # @yield the method call to verify
