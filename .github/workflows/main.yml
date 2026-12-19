@@ -27,3 +27,18 @@ jobs:
           bundler-cache: true
       - name: Run the default task
         run: bundle exec rake
+
+  audit:
+    runs-on: ubuntu-latest
+    name: Gem advisories
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '4.0.10'
+          bundler-cache: true
+      - name: Audit gems for known vulnerabilities
+        run: bundle exec bundler-audit check --update
