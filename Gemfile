@@ -15,3 +15,7 @@ gem "standard", "~> 1.3"
 
 # Checks Gemfile.lock for known vulnerabilities; CI runs it.
 gem "bundler-audit", "~> 0.9", require: false
+
+# Ruby bundles an older psych. Without this line nothing locks it, so the old
+# one loads and the audit can't see it.
+gem "psych", ">= 5.5.4", require: false
