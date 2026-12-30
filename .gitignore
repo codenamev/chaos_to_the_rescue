@@ -14,3 +14,6 @@
 # DevContainer environment files (API keys)
 .devcontainer/.env
 .devcontainer/.env.devcontainer
+
+# ClaudeMemory database: holds full session transcripts
+.claude/memory.sqlite3*
