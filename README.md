@@ -65,7 +65,7 @@ end
 ```
 
 **Supported Models:**
-- OpenAI: `gpt-5.2`, `gpt-5.2-pro`, `gpt-5`, `gpt-5-mini`, `gpt-5-nano`, `gpt-4.1`
+- OpenAI: `gpt-5.2`, `gpt-5.2-pro`, `gpt-5`, `gpt-5-mini`, `gpt-5-nano`
 - Anthropic: `claude-sonnet-4-5`, `claude-opus-4-5`, `claude-sonnet-4`, `claude-opus-4`
 - Google: `gemini-2.0-flash-exp`, `gemini-1.5-pro`
 - And many more via RubyLLM (xAI, DeepSeek, local models, etc.)
