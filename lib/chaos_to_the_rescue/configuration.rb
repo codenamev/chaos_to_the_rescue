@@ -19,7 +19,7 @@ module ChaosToTheRescue
     # @return [Array<String, Symbol>] Explicit allowlist of method names
     attr_accessor :allowlist
 
-    # @return [String] LLM model to use (default: "gpt-4o-mini")
+    # @return [String] LLM model to use (default: "gpt-5-mini")
     attr_accessor :model
 
     # @return [Integer] Maximum characters to send in prompts (default: 8000)

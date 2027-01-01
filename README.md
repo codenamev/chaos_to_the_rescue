@@ -30,7 +30,7 @@ gem "chaos_to_the_rescue"
 For LLM features, also add:
 
 ```ruby
-gem "ruby_llm", "~> 0.1"  # Required for LLM integration
+gem "ruby_llm", "~> 2.2"  # Required for LLM integration
 ```
 
 Then run:
@@ -65,7 +65,7 @@ end
 ```
 
 **Supported Models:**
-- OpenAI: `gpt-5.2`, `gpt-5.2-pro`, `gpt-5`, `gpt-5-mini`, `gpt-5-nano`, `gpt-4.1`
+- OpenAI: `gpt-5.2`, `gpt-5.2-pro`, `gpt-5`, `gpt-5-mini`, `gpt-5-nano`
 - Anthropic: `claude-sonnet-4-5`, `claude-opus-4-5`, `claude-sonnet-4`, `claude-opus-4`
 - Google: `gemini-2.0-flash-exp`, `gemini-1.5-pro`
 - And many more via RubyLLM (xAI, DeepSeek, local models, etc.)
@@ -450,7 +450,7 @@ bundle exec rspec spec/chaos_rescue_spec.rb
 You need to add `ruby_llm` to your Gemfile:
 
 ```ruby
-gem "ruby_llm", "~> 0.1"
+gem "ruby_llm", "~> 2.2"
 ```
 
 Then run `bundle install`.

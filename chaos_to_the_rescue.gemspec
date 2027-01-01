@@ -37,5 +37,5 @@ Gem::Specification.new do |spec|
 
   # Optional dependency for LLM integration
   # Users need to add ruby_llm to their Gemfile to enable LLM features
-  # spec.add_dependency "ruby_llm", "~> 0.1"
+  # spec.add_dependency "ruby_llm", "~> 2.2"
 end
